@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật Linh! 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff5c7c;
+            --rose-deep: #e03e65;
+            --gold: #ffb703;
+            --text-main: #3d2c35;
+            --text-soft: #6e5965;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 1.5rem 1rem;
+            font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(255, 196, 214, 0.8) 0%, transparent 45%),
+                radial-gradient(circle at 84% 20%, rgba(255, 229, 173, 0.78) 0%, transparent 42%),
+                radial-gradient(circle at 78% 85%, rgba(255, 209, 220, 0.75) 0%, transparent 48%),
+                linear-gradient(135deg, #fff6f2 0%, #ffe6ec 52%, #ffeedd 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: var(--text-main);
+        }
+
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bokeh-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: 0.35;
+            animation: floatBokeh linear infinite;
+        }
+
+        @keyframes floatBokeh {
+            0% { transform: translateY(105vh) scale(0.85); opacity: 0; }
+            15% { opacity: 0.35; }
+            85% { opacity: 0.35; }
+            100% { transform: translateY(-15vh) scale(1.15); opacity: 0; }
+        }
+
+        /* Thiệp chúc mừng sinh nhật */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.92);
+            padding: 2.3rem 2.2rem 2.1rem;
+            border-radius: 2.2rem;
+            box-shadow:
+                0 28px 65px rgba(224, 92, 126, 0.18),
+                0 8px 24px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            text-align: center;
+            max-width: 540px;
+            width: 100%;
+            overflow: hidden;
+            animation: cardEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(24px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Dây cờ trang trí phía trên thiệp */
+        .bunting {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 46px;
+            pointer-events: none;
+            opacity: 0.92;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.36rem 1rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 92, 124, 0.12), rgba(255, 183, 3, 0.15));
+            border: 1px solid rgba(255, 92, 124, 0.22);
+            color: var(--rose-deep);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-top: 0.6rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Bánh kem */
+        .cake-stage {
+            position: relative;
+            width: 190px;
+            margin: 0 auto 0.5rem;
+        }
+
+        .cake-wrap {
+            width: 100%;
+            animation: cakeFloat 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes cakeFloat {
+            from { transform: translateY(0); }
+            to { transform: translateY(-7px); }
+        }
+
+        .candle-glow {
+            animation: glowPulse 1.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            from { opacity: 0.55; transform: scale(0.95); }
+            to { opacity: 0.92; transform: scale(1.08); }
+        }
+
+        .flame {
+            transform-origin: 100px 32px;
+            animation: flicker 0.32s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            from { transform: scale(1) rotate(-3deg); }
+            to { transform: scale(1.08, 1.12) rotate(3deg); }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.05rem, 6vw, 3.05rem);
+            background: linear-gradient(135deg, #ff4d79 0%, #ff7b54 55%, #f4a261 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.1rem 0 0.7rem;
+            line-height: 1.3;
+            filter: drop-shadow(0 2px 10px rgba(255, 92, 124, 0.16));
+        }
+
+        .wish-text {
+            font-size: clamp(1rem, 2.8vw, 1.14rem);
+            color: var(--text-soft);
+            line-height: 1.72;
+            font-weight: 600;
+            margin: 0 auto 0.25rem;
+            max-width: 450px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 2rem 1.25rem 1.65rem;
+                border-radius: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
+    <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+    <main class="card">
+        <!-- Dây cờ sinh nhật -->
+        <svg class="bunting" viewBox="0 0 540 46" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,4 Q135,34 270,12 Q405,34 540,4" fill="none" stroke="rgba(255, 130, 156, 0.45)" stroke-width="2"/>
+            <polygon points="36,11 56,15 43,31" fill="#ff758f"/>
+            <polygon points="94,20 115,22 103,38" fill="#ffd166"/>
+            <polygon points="154,23 175,21 165,38" fill="#06d6a0"/>
+            <polygon points="214,17 235,14 226,31" fill="#4ea8de"/>
+            <polygon points="304,14 325,17 314,31" fill="#ff758f"/>
+            <polygon points="364,21 385,23 375,38" fill="#ffd166"/>
+            <polygon points="424,22 445,20 436,38" fill="#a8dadc"/>
+            <polygon points="484,15 504,11 497,31" fill="#ff8fab"/>
+        </svg>
+
+        <div class="badge">✨ Happy Birthday ✨</div>
+
+        <div class="cake-stage" aria-hidden="true">
+            <div class="cake-wrap">
+                <svg viewBox="0 0 200 185" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.78"/>
+                            <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="tierBottom" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#ffb5a7"/>
+                            <stop offset="100%" stop-color="#f8968a"/>
+                        </linearGradient>
+                        <linearGradient id="tierTop" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fcd5ce"/>
+                            <stop offset="100%" stop-color="#f9bec7"/>
+                        </linearGradient>
+                    </defs>
+
+                    <ellipse cx="100" cy="166" rx="84" ry="12" fill="#ebd0c0"/>
+                    <ellipse cx="100" cy="161" rx="77" ry="9" fill="#fff7f2"/>
+
+                    <rect x="34" y="110" width="132" height="50" rx="14" fill="url(#tierBottom)"/>
+                    <path d="M34 120 Q50 133 67 120 Q84 133 100 120 Q116 133 133 120 Q150 133 166 120 L166 110 L34 110 Z" fill="#ffffff"/>
+
+                    <rect x="54" y="70" width="92" height="43" rx="11" fill="url(#tierTop)"/>
+                    <path d="M54 80 Q68 90 80 80 Q92 90 100 80 Q110 90 122 80 Q134 90 146 80 L146 70 L54 70 Z" fill="#ffffff"/>
+
+                    <circle cx="72" cy="98" r="3.2" fill="#ff5c7c"/>
+                    <circle cx="102" cy="96" r="3.2" fill="#ffd166"/>
+                    <circle cx="128" cy="99" r="3.2" fill="#06d6a0"/>
+                    <circle cx="58" cy="142" r="3.6" fill="#ffd166"/>
+                    <circle cx="88" cy="146" r="3.6" fill="#4ea8de"/>
+                    <circle cx="118" cy="141" r="3.6" fill="#ff5c7c"/>
+                    <circle cx="144" cy="145" r="3.6" fill="#06d6a0"/>
+
+                    <circle cx="67" cy="69" r="5" fill="#ff4d6d"/>
+                    <circle cx="133" cy="69" r="5" fill="#ff4d6d"/>
+
+                    <rect x="95" y="38" width="10" height="32" rx="3.5" fill="#ff8fab"/>
+                    <path d="M95 46 L105 42 M95 55 L105 51 M95 64 L105 60" stroke="#ffe5ec" stroke-width="2"/>
+                    <line x1="100" y1="32" x2="100" y2="38" stroke="#5a4a4f" stroke-width="2" stroke-linecap="round"/>
+
+                    <circle class="candle-glow" cx="100" cy="22" r="24" fill="url(#flameGlow)"/>
+
+                    <g class="flame">
+                        <path d="M100 10 C109 21, 109 31, 100 33 C91 31, 91 21, 100 10 Z" fill="#ff9f1c"/>
+                        <path d="M100 17 C105 24, 105 30, 100 31.5 C95 30, 95 24, 100 17 Z" fill="#fff3b0"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <h1>Chúc mừng sinh nhật Linh!</h1>
+        <p class="wish-text">
+            Tuổi mới chúc cậu luôn vui vẻ, bình an và gặp thật nhiều may mắn.
+            Mong mọi dự định sắp tới của cậu đều suôn sẻ và rực rỡ.
+        </p>
+    </main>
+
+    <script>
+        // 1. Bokeh nền nhẹ nhàng
+        const bokehLayer = document.getElementById('bokehLayer');
+        const bokehColors = ['#ffd6e0', '#ffe5b4', '#d8f3dc', '#ffc8dd', '#ffdfba'];
+        for (let i = 0; i < 18; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'bokeh';
+            const size = 28 + Math.random() * 64;
+            dot.style.width = size + 'px';
+            dot.style.height = size + 'px';
+            dot.style.left = Math.random() * 100 + 'vw';
+            dot.style.background = bokehColors[i % bokehColors.length];
+            dot.style.animationDuration = (12 + Math.random() * 12) + 's';
+            dot.style.animationDelay = (-Math.random() * 18) + 's';
+            bokehLayer.appendChild(dot);
+        }
+
+        // 2. Canvas pháo giấy mượt mà
+        const canvas = document.getElementById('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        const confettiColors = ['#ff4d79', '#ff85a1', '#ffb703', '#fb8500', '#06d6a0', '#4ea8de', '#f72585'];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createParticle(x, y, burst = false) {
+            const angle = burst ? (Math.random() * Math.PI * 2) : (Math.PI / 2 + (Math.random() - 0.5) * 0.4);
+            const speed = burst ? (4 + Math.random() * 8) : (1.1 + Math.random() * 2.0);
+            return {
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: burst ? Math.sin(angle) * speed - 3 : speed,
+                w: 6 + Math.random() * 6,
+                h: 4 + Math.random() * 7,
+                color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.16,
+                gravity: burst ? 0.14 : 0.015,
+                alpha: 1,
+                burst
+            };
+        }
+
+        for (let i = 0; i < 45; i++) {
+            particles.push(createParticle(Math.random() * canvas.width, Math.random() * canvas.height, false));
+        }
+
+        function burstConfetti(cx = canvas.width / 2, cy = canvas.height / 2, count = 80) {
+            for (let i = 0; i < count; i++) {
+                particles.push(createParticle(cx, cy, true));
+            }
+        }
+
+        function animateFx() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.vRot;
+
+                if (p.burst) {
+                    p.vx *= 0.985;
+                    p.alpha -= 0.011;
+                    if (p.alpha <= 0 || p.y > canvas.height + 30) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                } else if (p.y > canvas.height + 20) {
+                    p.y = -15;
+                    p.x = Math.random() * canvas.width;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            }
+            requestAnimationFrame(animateFx);
+        }
+        animateFx();
+
+        // Tự động tung pháo giấy khi vừa vào trang
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 85);
+
+        // 4. Nhạc Piano Acoustic chân thực bằng Web Audio API (tự động phát)
+        const NOTE_FREQ = {
+            G2: 98.00, B2: 123.47,
+            C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+            C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+        };
+
+        // Giai điệu Happy Birthday (3/4) trong trẻo kèm nốt trầm nhẹ giữ nhịp
+        const MELODY = [
+            { note: 'G4', beats: 0.75 },
+            { note: 'G4', beats: 0.25 },
+            { note: 'A4', beats: 1, bass: 'C3' },
+            { note: 'G4', beats: 1 },
+            { note: 'C5', beats: 1, bass: 'C3' },
+            { note: 'B4', beats: 2, bass: 'G2' },
+
+            { note: 'G4', beats: 0.75 },
+            { note: 'G4', beats: 0.25 },
+            { note: 'A4', beats: 1, bass: 'G2' },
+            { note: 'G4', beats: 1 },
+            { note: 'D5', beats: 1, bass: 'G2' },
+            { note: 'C5', beats: 2, bass: 'C3' },
+
+            { note: 'G4', beats: 0.75 },
+            { note: 'G4', beats: 0.25 },
+            { note: 'G5', beats: 1, bass: 'C3' },
+            { note: 'E5', beats: 1 },
+            { note: 'C5', beats: 1, bass: 'F3' },
+            { note: 'B4', beats: 1 },
+            { note: 'A4', beats: 2, bass: 'F3' },
+
+            { note: 'F5', beats: 0.75 },
+            { note: 'F5', beats: 0.25 },
+            { note: 'E5', beats: 1, bass: 'C3' },
+            { note: 'C5', beats: 1 },
+            { note: 'D5', beats: 1, bass: 'G2' },
+            { note: 'C5', beats: 2.8, bass: 'C3' }
+        ];
+
+        const BEAT_SEC = 0.54;
+        let audioCtx = null;
+        let masterGain = null;
+        let isPlaying = false;
+        let loopTimer = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (!masterGain) {
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+                const compressor = audioCtx.createDynamicsCompressor();
+                masterGain.connect(compressor);
+                compressor.connect(audioCtx.destination);
+            }
+        }
+
+        function playPianoNote(freq, startTime, durationSec, velocity = 0.28) {
+            if (!audioCtx || !masterGain || !freq) return;
+
+            const noteOut = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(Math.min(freq * 6, 4800), startTime);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 420), startTime + durationSec + 0.25);
+
+            noteOut.gain.setValueAtTime(0.0001, startTime);
+            noteOut.gain.linearRampToValueAtTime(velocity, startTime + 0.008);
+            noteOut.gain.exponentialRampToValueAtTime(velocity * 0.45, startTime + 0.14);
+            noteOut.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec + 0.35);
+
+            const partials = [
+                { mult: 1, type: 'triangle', weight: 1.0, decayFactor: 1.0 },
+                { mult: 2, type: 'sine', weight: 0.32, decayFactor: 0.65 }
+            ];
+
+            partials.forEach((p) => {
+                const osc = audioCtx.createOscillator();
+                const pGain = audioCtx.createGain();
+                osc.type = p.type;
+                osc.frequency.setValueAtTime(freq * p.mult, startTime);
+
+                const pDur = durationSec * p.decayFactor + 0.25;
+                pGain.gain.setValueAtTime(p.weight, startTime);
+                pGain.gain.exponentialRampToValueAtTime(0.001, startTime + pDur);
+
+                osc.connect(pGain);
+                pGain.connect(filter);
+                osc.start(startTime);
+                osc.stop(startTime + pDur + 0.05);
+            });
+
+            filter.connect(noteOut);
+            noteOut.connect(masterGain);
+        }
+
+        function scheduleSong() {
+            if (!isPlaying || !audioCtx) return;
+
+            let time = audioCtx.currentTime + 0.08;
+            let totalDuration = 0;
+
+            MELODY.forEach((item) => {
+                const dur = item.beats * BEAT_SEC;
+                playPianoNote(NOTE_FREQ[item.note], time, dur * 1.05, 0.28);
+
+                if (item.bass) {
+                    playPianoNote(NOTE_FREQ[item.bass], time, Math.max(dur * 1.4, 0.8), 0.09);
+                }
+
+                time += dur;
+                totalDuration += dur;
+            });
+
+            loopTimer = setTimeout(() => {
+                if (isPlaying) scheduleSong();
+            }, (totalDuration + 1.2) * 1000);
+        }
+
+        function startMusicOnce() {
+            if (isPlaying || !audioCtx || audioCtx.state !== 'running') return;
+            isPlaying = true;
+            removeUnlockListeners();
+            scheduleSong();
+        }
+
+        function handleFirstInteraction() {
+            ensureAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().then(startMusicOnce).catch(() => {});
+            } else {
+                startMusicOnce();
+            }
+        }
+
+        function removeUnlockListeners() {
+            ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+                window.removeEventListener(evt, handleFirstInteraction);
+            });
+        }
+
+        // Thử phát ngay khi vào trang; nếu trình duyệt chặn autoplay thì chỉ phát 1 lần duy nhất ở thao tác đầu tiên
+        ensureAudio();
+        if (audioCtx.state === 'running') {
+            startMusicOnce();
+        } else {
+            ['pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
+                window.addEventListener(evt, handleFirstInteraction, { passive: true });
+            });
+        }
+    </script>
+</body>
+</html>
