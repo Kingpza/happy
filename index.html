@@ -187,7 +187,29 @@
             }
         }
 
+        .audio-tip {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            padding: 0.55rem 1.15rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 92, 124, 0.28);
+            box-shadow: 0 8px 24px rgba(224, 92, 126, 0.2);
+            color: var(--rose-deep);
+            font-size: 0.85rem;
+            font-weight: 700;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+        }
 
+        .audio-tip.show {
+            opacity: 1;
+        }
     </style>
 </head>
 <body>
@@ -268,7 +290,7 @@
             Mong mọi dự định sắp tới của cậu đều suôn sẻ và rực rỡ.
         </p>
     </main>
-    <div class="audio-tip" id="audioTip">🎵 Chạm bất kỳ đâu để bật nhạc Piano</div>
+    <div class="audio-tip" id="audioTip">🎵 Chạm bất kỳ đâu để bật nhạc</div>
 
     <script>
         // 1. Bokeh nền nhẹ nhàng
@@ -426,44 +448,47 @@
             }
         }
 
-        function playPianoNote(freq, startTime, durationSec, velocity = 0.28) {
+        function playInstrumentalNote(freq, startTime, durationSec, velocity = 0.22, isPad = false) {
             if (!audioCtx || !masterGain || !freq) return;
 
             const noteOut = audioCtx.createGain();
-            const filter = audioCtx.createBiquadFilter();
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, startTime);
 
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(Math.min(freq * 6, 4800), startTime);
-            filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.6, 420), startTime + durationSec + 0.25);
+            if (isPad) {
+                noteOut.gain.setValueAtTime(0.0001, startTime);
+                noteOut.gain.linearRampToValueAtTime(velocity, startTime + 0.18);
+                noteOut.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec + 0.5);
+                osc.connect(noteOut);
+                noteOut.connect(masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + durationSec + 0.55);
+                return;
+            }
+
+            // Âm sắc nhạc không lời êm dịu (kiểu hộp nhạc / celesta nhẹ nhàng)
+            const overtone = audioCtx.createOscillator();
+            const overtoneGain = audioCtx.createGain();
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(freq * 2, startTime);
+            overtoneGain.gain.setValueAtTime(0.18, startTime);
+            overtoneGain.gain.exponentialRampToValueAtTime(0.001, startTime + durationSec * 0.6 + 0.2);
 
             noteOut.gain.setValueAtTime(0.0001, startTime);
-            noteOut.gain.linearRampToValueAtTime(velocity, startTime + 0.008);
-            noteOut.gain.exponentialRampToValueAtTime(velocity * 0.45, startTime + 0.14);
-            noteOut.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec + 0.35);
+            noteOut.gain.linearRampToValueAtTime(velocity, startTime + 0.02);
+            noteOut.gain.exponentialRampToValueAtTime(velocity * 0.4, startTime + 0.22);
+            noteOut.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec + 0.55);
 
-            const partials = [
-                { mult: 1, type: 'triangle', weight: 1.0, decayFactor: 1.0 },
-                { mult: 2, type: 'sine', weight: 0.32, decayFactor: 0.65 }
-            ];
-
-            partials.forEach((p) => {
-                const osc = audioCtx.createOscillator();
-                const pGain = audioCtx.createGain();
-                osc.type = p.type;
-                osc.frequency.setValueAtTime(freq * p.mult, startTime);
-
-                const pDur = durationSec * p.decayFactor + 0.25;
-                pGain.gain.setValueAtTime(p.weight, startTime);
-                pGain.gain.exponentialRampToValueAtTime(0.001, startTime + pDur);
-
-                osc.connect(pGain);
-                pGain.connect(filter);
-                osc.start(startTime);
-                osc.stop(startTime + pDur + 0.05);
-            });
-
-            filter.connect(noteOut);
+            osc.connect(noteOut);
+            overtone.connect(overtoneGain);
+            overtoneGain.connect(noteOut);
             noteOut.connect(masterGain);
+
+            osc.start(startTime);
+            osc.stop(startTime + durationSec + 0.6);
+            overtone.start(startTime);
+            overtone.stop(startTime + durationSec + 0.6);
         }
 
         function scheduleSong() {
@@ -474,10 +499,10 @@
 
             MELODY.forEach((item) => {
                 const dur = item.beats * BEAT_SEC;
-                playPianoNote(NOTE_FREQ[item.note], time, dur * 1.05, 0.28);
+                playInstrumentalNote(NOTE_FREQ[item.note], time, dur * 1.15, 0.24, false);
 
                 if (item.bass) {
-                    playPianoNote(NOTE_FREQ[item.bass], time, Math.max(dur * 1.4, 0.8), 0.09);
+                    playInstrumentalNote(NOTE_FREQ[item.bass], time, Math.max(dur * 1.6, 1.0), 0.08, true);
                 }
 
                 time += dur;
