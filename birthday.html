@@ -186,30 +186,6 @@
                 border-radius: 1.7rem;
             }
         }
-
-        .audio-tip {
-            position: fixed;
-            bottom: 1.25rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
-            padding: 0.55rem 1.15rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid rgba(255, 92, 124, 0.28);
-            box-shadow: 0 8px 24px rgba(224, 92, 126, 0.2);
-            color: var(--rose-deep);
-            font-size: 0.85rem;
-            font-weight: 700;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            white-space: nowrap;
-        }
-
-        .audio-tip.show {
-            opacity: 1;
-        }
     </style>
 </head>
 <body>
@@ -290,7 +266,6 @@
             Mong mọi dự định sắp tới của cậu đều suôn sẻ và rực rỡ.
         </p>
     </main>
-    <div class="audio-tip" id="audioTip">🎵 Chạm bất kỳ đâu để bật nhạc</div>
 
     <script>
         // 1. Bokeh nền nhẹ nhàng
@@ -514,13 +489,11 @@
             }, (totalDuration + 1.2) * 1000);
         }
 
-        const audioTip = document.getElementById('audioTip');
         const UNLOCK_EVENTS = ['click', 'pointerdown', 'touchstart', 'touchend', 'keydown'];
 
         function startMusicOnce() {
             if (isPlaying || !audioCtx || audioCtx.state !== 'running') return;
             isPlaying = true;
-            audioTip.classList.remove('show');
             removeUnlockListeners();
             scheduleSong();
         }
@@ -540,15 +513,12 @@
             });
         }
 
-        // Thử phát ngay khi vào trang; nếu trình duyệt chặn autoplay thì hiện nhắc nhỏ và phát ngay khi chạm
+        // Tự động phát ngay khi vào trang; nếu trình duyệt chặn autoplay thì tự phát ở lần chạm đầu tiên
         ensureAudio();
         if (audioCtx.state === 'running') {
             startMusicOnce();
         } else {
             audioCtx.resume().then(startMusicOnce).catch(() => {});
-            setTimeout(() => {
-                if (!isPlaying) audioTip.classList.add('show');
-            }, 250);
             UNLOCK_EVENTS.forEach((evt) => {
                 window.addEventListener(evt, handleFirstInteraction, { passive: true });
             });
