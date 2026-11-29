@@ -8,6 +8,84 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* ===== SPLASH SCREEN ===== */
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 196, 214, 0.9) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 229, 173, 0.85) 0%, transparent 50%),
+                linear-gradient(135deg, #fff0f5 0%, #ffdde8 50%, #fff4e3 100%);
+            cursor: pointer;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        #splash.hiding {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+
+        .splash-cake {
+            width: 130px;
+            animation: splashFloat 2.5s ease-in-out infinite alternate;
+            filter: drop-shadow(0 10px 24px rgba(255, 92, 124, 0.25));
+        }
+
+        @keyframes splashFloat {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+
+        .splash-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.6rem);
+            background: linear-gradient(135deg, #ff4d79 0%, #ff7b54 55%, #f4a261 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .splash-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.9rem 2rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff5c7c 0%, #ff857a 100%);
+            color: #fff;
+            font-family: 'Quicksand', system-ui, sans-serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(255, 92, 124, 0.38);
+            animation: btnPulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 10px 28px rgba(255, 92, 124, 0.38); transform: scale(1); }
+            50% { box-shadow: 0 14px 36px rgba(255, 92, 124, 0.55); transform: scale(1.04); }
+        }
+
+        .splash-hint {
+            font-family: 'Quicksand', system-ui, sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #b07a90;
+        }
+
+        /* ===== END SPLASH ===== */
+
         :root {
             --rose: #ff5c7c;
             --rose-deep: #e03e65;
@@ -189,6 +267,42 @@
     </style>
 </head>
 <body>
+    <!-- Màn hình chào — bấm 1 lần để mở thiệp & bật nhạc -->
+    <div id="splash">
+        <svg class="splash-cake" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="sg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffd166" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="sb" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffb5a7"/><stop offset="100%" stop-color="#f8968a"/>
+                </linearGradient>
+                <linearGradient id="st" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fcd5ce"/><stop offset="100%" stop-color="#f9bec7"/>
+                </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="166" rx="84" ry="12" fill="#ebd0c0"/>
+            <ellipse cx="100" cy="161" rx="77" ry="9" fill="#fff7f2"/>
+            <rect x="34" y="110" width="132" height="50" rx="14" fill="url(#sb)"/>
+            <path d="M34 120 Q50 133 67 120 Q84 133 100 120 Q116 133 133 120 Q150 133 166 120 L166 110 L34 110 Z" fill="#fff"/>
+            <rect x="54" y="70" width="92" height="43" rx="11" fill="url(#st)"/>
+            <path d="M54 80 Q68 90 80 80 Q92 90 100 80 Q110 90 122 80 Q134 90 146 80 L146 70 L54 70 Z" fill="#fff"/>
+            <circle cx="72" cy="98" r="3.2" fill="#ff5c7c"/><circle cx="102" cy="96" r="3.2" fill="#ffd166"/><circle cx="128" cy="99" r="3.2" fill="#06d6a0"/>
+            <circle cx="58" cy="142" r="3.6" fill="#ffd166"/><circle cx="88" cy="146" r="3.6" fill="#4ea8de"/><circle cx="118" cy="141" r="3.6" fill="#ff5c7c"/><circle cx="144" cy="145" r="3.6" fill="#06d6a0"/>
+            <rect x="95" y="38" width="10" height="32" rx="3.5" fill="#ff8fab"/>
+            <line x1="100" y1="32" x2="100" y2="38" stroke="#5a4a4f" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="100" cy="22" r="24" fill="url(#sg)" style="animation:glowPulse 1.6s ease-in-out infinite alternate"/>
+            <g style="transform-origin:100px 32px;animation:flicker 0.32s ease-in-out infinite alternate">
+                <path d="M100 10 C109 21,109 31,100 33 C91 31,91 21,100 10 Z" fill="#ff9f1c"/>
+                <path d="M100 17 C105 24,105 30,100 31.5 C95 30,95 24,100 17 Z" fill="#fff3b0"/>
+            </g>
+        </svg>
+        <p class="splash-title">Chúc mừng sinh nhật<br>Linh! 🎂</p>
+        <button class="splash-btn" id="splashBtn">🎁 Mở thiệp sinh nhật</button>
+        <span class="splash-hint">Có nhạc kèm theo ✨</span>
+    </div>
+
     <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
     <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
@@ -513,16 +627,30 @@
             });
         }
 
-        // Tự động phát ngay khi vào trang; nếu trình duyệt chặn autoplay thì tự phát ở lần chạm đầu tiên
-        ensureAudio();
-        if (audioCtx.state === 'running') {
-            startMusicOnce();
-        } else {
-            audioCtx.resume().then(startMusicOnce).catch(() => {});
-            UNLOCK_EVENTS.forEach((evt) => {
-                window.addEventListener(evt, handleFirstInteraction, { passive: true });
+        // ===== SPLASH: bấm 1 lần → mở thiệp + phát nhạc ngay =====
+        const splashEl = document.getElementById('splash');
+        const splashBtn = document.getElementById('splashBtn');
+
+        function openCard() {
+            // Phát nhạc ngay tại thời điểm user click (trình duyệt cho phép)
+            ensureAudio();
+            audioCtx.resume().then(() => {
+                if (!isPlaying) {
+                    isPlaying = true;
+                    scheduleSong();
+                }
             });
+
+            // Ẩn splash với animation
+            splashEl.classList.add('hiding');
+            setTimeout(() => {
+                splashEl.style.display = 'none';
+                // Tung pháo giấy khi thiệp hiện ra
+                burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 85);
+            }, 700);
         }
+
+        splashEl.addEventListener('click', openCard);
     </script>
 </body>
 </html>
