@@ -14,14 +14,15 @@
             inset: 0;
             z-index: 999;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2rem;
+            padding: 1.5rem 1rem;
             background:
-                radial-gradient(circle at 20% 20%, rgba(255, 196, 214, 0.9) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 229, 173, 0.85) 0%, transparent 50%),
-                linear-gradient(135deg, #fff0f5 0%, #ffdde8 50%, #fff4e3 100%);
+                radial-gradient(circle at 20% 20%, rgba(255, 196, 214, 0.72) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 229, 173, 0.72) 0%, transparent 50%),
+                rgba(255, 242, 246, 0.52);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             cursor: pointer;
             transition: opacity 0.7s ease, transform 0.7s ease;
         }
@@ -32,10 +33,49 @@
             pointer-events: none;
         }
 
+        .splash-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+            max-width: 520px;
+            width: 100%;
+            padding: 2.6rem 2.2rem 2.3rem;
+            border-radius: 2.2rem;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 28px 65px rgba(224, 92, 126, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            text-align: center;
+        }
+
+        .splash-cake-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .splash-cake-wrap::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 196, 214, 0.45) 0%, rgba(255, 229, 173, 0.25) 45%, transparent 72%);
+            pointer-events: none;
+        }
+
         .splash-cake {
-            width: 240px;
+            position: relative;
+            width: 230px;
             animation: splashFloat 2.5s ease-in-out infinite alternate;
-            filter: drop-shadow(0 10px 24px rgba(255, 92, 124, 0.25));
+            filter: drop-shadow(0 12px 26px rgba(255, 92, 124, 0.24));
         }
 
         @keyframes splashFloat {
@@ -45,37 +85,40 @@
 
         .splash-title {
             font-family: 'Pacifico', cursive;
-            font-size: clamp(2.4rem, 7.5vw, 3.4rem);
+            font-size: clamp(2.15rem, 6.8vw, 3.1rem);
             color: #ff5a6e;
             margin: 0;
             text-align: center;
-            line-height: 1.35;
-        }
-
-        .splash-emoji {
-            -webkit-text-fill-color: initial;
+            line-height: 1.65;
+            filter: drop-shadow(0 2px 10px rgba(255, 92, 124, 0.14));
         }
 
         .splash-btn {
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            padding: 1rem 2.4rem;
+            padding: 1rem 2.5rem;
             border-radius: 999px;
-            background: linear-gradient(135deg, #ff5c7c 0%, #ff857a 100%);
+            background: linear-gradient(135deg, #ff5478 0%, #ff8274 100%);
             color: #fff;
             font-family: 'Quicksand', system-ui, sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
-            border: none;
+            letter-spacing: 0.02em;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
             cursor: pointer;
-            box-shadow: 0 10px 28px rgba(255, 92, 124, 0.38);
+            box-shadow: 0 12px 28px rgba(255, 92, 124, 0.36);
             animation: btnPulse 1.8s ease-in-out infinite;
+            transition: filter 0.2s ease;
+        }
+
+        .splash-btn:hover {
+            filter: brightness(1.05);
         }
 
         @keyframes btnPulse {
-            0%, 100% { box-shadow: 0 10px 28px rgba(255, 92, 124, 0.38); transform: scale(1); }
-            50% { box-shadow: 0 14px 36px rgba(255, 92, 124, 0.55); transform: scale(1.04); }
+            0%, 100% { box-shadow: 0 10px 28px rgba(255, 92, 124, 0.36); transform: scale(1); }
+            50% { box-shadow: 0 14px 36px rgba(255, 92, 124, 0.54); transform: scale(1.04); }
         }
 
         /* ===== END SPLASH ===== */
@@ -262,7 +305,9 @@
 <body>
     <!-- Màn hình chào — bấm 1 lần để mở thiệp & bật nhạc -->
     <div id="splash">
-        <svg class="splash-cake" viewBox="0 0 200 185" style="overflow: visible;" xmlns="http://www.w3.org/2000/svg">
+        <div class="splash-card">
+            <div class="splash-cake-wrap">
+                <svg class="splash-cake" viewBox="0 0 200 185" style="overflow: visible;" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <radialGradient id="sg" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#ffd166" stop-opacity="0.85"/>
@@ -290,9 +335,11 @@
                 <path d="M100 10 C109 21,109 31,100 33 C91 31,91 21,100 10 Z" fill="#ff9f1c"/>
                 <path d="M100 17 C105 24,105 30,100 31.5 C95 30,95 24,100 17 Z" fill="#fff3b0"/>
             </g>
-        </svg>
-        <p class="splash-title">Chúc mừng sinh nhật<br>Linh🌸</p>
-        <button class="splash-btn">✨ For Linh ✨</button>
+                </svg>
+            </div>
+            <p class="splash-title">Chúc mừng sinh nhật<br>Linh🌸</p>
+            <button class="splash-btn">✨ For Linh ✨</button>
+        </div>
     </div>
 
     <div class="bokeh-layer" id="bokehLayer" aria-hidden="true"></div>
