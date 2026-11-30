@@ -161,6 +161,10 @@
             max-width: 540px;
             width: 100%;
             overflow: hidden;
+            opacity: 0;
+        }
+
+        .card.open {
             animation: cardEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
@@ -371,7 +375,6 @@
 
         <h1>Chúc mừng sinh nhật Linh!</h1>
         <p class="wish-text">
-            Happy Birthday Linh 🎂🥰<br>
             Tuổi mới chúc cậu luôn vui vẻ, bình an và gặp thật nhiều may mắn. Mong mọi dự định sắp tới của cậu đều suôn sẻ và rực rỡ 🥰❤️
         </p>
     </main>
@@ -468,9 +471,6 @@
         }
         animateFx();
 
-        // Tự động tung pháo giấy khi vừa vào trang
-        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 85);
-
         // 4. Nhạc từ file mp3 (sn.mp3)
         const audio = new Audio('sn.mp3');
         audio.loop = true;
@@ -478,14 +478,21 @@
 
         // ===== SPLASH: bấm 1 lần → mở thiệp + phát nhạc ngay =====
         const splashEl = document.getElementById('splash');
+        const cardEl = document.querySelector('.card');
+        let isOpened = false;
 
         function openCard() {
+            if (isOpened) return;
+            isOpened = true;
+
             audio.play().catch(() => {});
 
             splashEl.classList.add('hiding');
+            cardEl.classList.add('open');
+            burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 85);
+
             setTimeout(() => {
                 splashEl.style.display = 'none';
-                burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 85);
             }, 700);
         }
 
