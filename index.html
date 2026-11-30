@@ -476,24 +476,6 @@
         audio.loop = true;
         audio.volume = 1.0;
 
-        let audioCtx;
-        function boostAudio() {
-            try {
-                if (!audioCtx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new AudioContext();
-                    const source = audioCtx.createMediaElementSource(audio);
-                    const gainNode = audioCtx.createGain();
-                    gainNode.gain.value = 2.2;
-                    source.connect(gainNode);
-                    gainNode.connect(audioCtx.destination);
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-            } catch (e) {}
-        }
-
         // ===== SPLASH: bấm 1 lần → mở thiệp + phát nhạc ngay =====
         const splashEl = document.getElementById('splash');
         const cardEl = document.querySelector('.card');
@@ -503,7 +485,6 @@
             if (isOpened) return;
             isOpened = true;
 
-            boostAudio();
             audio.play().catch(() => {});
 
             splashEl.classList.add('hiding');
