@@ -471,10 +471,17 @@
         }
         animateFx();
 
-        // 4. Nhạc từ file mp3 (sn.mp3)
+        // 4. Nhạc từ file mp3 (sn.mp3) — khuếch đại bằng Web Audio API
         const audio = new Audio('sn.mp3');
         audio.loop = true;
         audio.volume = 1.0;
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaElementSource(audio);
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.value = 3.0; // khuếch đại 3x
+        source.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
 
         // ===== SPLASH: bấm 1 lần → mở thiệp + phát nhạc ngay =====
         const splashEl = document.getElementById('splash');
@@ -485,7 +492,9 @@
             if (isOpened) return;
             isOpened = true;
 
-            audio.play().catch(() => {});
+            audioCtx.resume().then(() => {
+                audio.play().catch(() => {});
+            });
 
             splashEl.classList.add('hiding');
             cardEl.classList.add('open');
